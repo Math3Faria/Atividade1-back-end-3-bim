@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import produtoController from '../controllers/produto.controller.js';
-import uploadImage from '../middlewares/uploadImage.middleware.js'; 
+import uploadImage from '../middlewares/uploadImage.middleware.js';
 
 const routes = Router();
 

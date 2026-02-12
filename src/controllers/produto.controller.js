@@ -46,7 +46,7 @@ const produtoController = {
     async editar(req, res) {
         try {
 
-            console.log(req.body);            
+            console.log(req.body);
             const { id } = req.params;
             const { idCategoria, nomeProduto, valorProduto } = req.body;
 
@@ -64,7 +64,7 @@ const produtoController = {
         try {
             const { id } = req.params;
             await produtoModel.excluir(id);
-            res.status(200).json({ message: "Produto excluído!" });
+            res.status(200).json({ message: "Produto foi excluído!" });
         } catch (error) {
             res.status(500).json({ message: "Erro ao excluir produto", error: error.message });
         }

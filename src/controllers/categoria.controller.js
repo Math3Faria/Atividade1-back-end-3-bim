@@ -5,9 +5,9 @@ const categoriaController = {
     async criar(req, res) {
         try {
             const { descricaoCategoria } = req.body;
-            if (!descricaoCategoria) 
+            if (!descricaoCategoria)
                 return res.status(400).json({ message: "Descrição é obrigatória" });
-            
+
             await categoriaModel.criar({ descricaoCategoria });
             res.status(201).json({ message: "Categoria criada com sucesso!" });
 
@@ -29,14 +29,14 @@ const categoriaController = {
         try {
             const { id } = req.params;
             const categoria = await categoriaModel.selecionarPorId(id);
-            
+
             if (!categoria) {
-                return res.status(404).json({ message: "Categoria não encontrada" });
+                return res.status(404).json({ message: "Categoria não foi encontrada" });
             }
-            
+
             res.status(200).json(categoria);
         } catch (error) {
-            res.status(500).json({ message: "Erro ao buscar categoria", error: error.message });
+            res.status(500).json({ message: "Erro ao tentar encontrar categoria", error: error.message });
         }
     },
 
@@ -65,7 +65,7 @@ const categoriaController = {
     async excluir(req, res) {
         try {
             const { id } = req.params;
-            
+
             const categoriaExistente = await categoriaModel.selecionarPorId(id);
             if (!categoriaExistente) {
                 return res.status(404).json({ message: "Categoria não encontrada" });
