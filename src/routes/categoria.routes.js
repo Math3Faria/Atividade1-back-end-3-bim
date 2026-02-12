@@ -6,7 +6,7 @@ const routes = Router();
 routes.post('/categorias', categoriaController.criar);
 routes.get('/categorias', categoriaController.listarTodos);
 routes.get('/categorias/:id', categoriaController.selecionarPorId);
-routes.patch('/categorias/editar/:id', categoriaController.editar);
-routes.delete('/categorias/excluir/:id', categoriaController.excluir);
+routes.patch('/categorias/:id', categoriaController.editar);
+routes.delete('/categorias/:id', categoriaController.excluir);
 
 export default routes;

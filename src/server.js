@@ -10,6 +10,6 @@ app.use(express.urlencoded({ extended: true }));
 app.use(produtoRoutes);
 app.use(categoriaRoutes);
 
-app.listen(3000, () => {
-    console.log("Servidor rodando na porta 3000");
-});
+app.listen(process.env.SERVER_PORT, () => {
+    console.log(`Servidor rodando em http://localhost:${process.env.SERVER_PORT}`);
+})

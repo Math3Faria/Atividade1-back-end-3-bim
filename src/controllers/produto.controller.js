@@ -45,6 +45,8 @@ const produtoController = {
 
     async editar(req, res) {
         try {
+
+            console.log(req.body);            
             const { id } = req.params;
             const { idCategoria, nomeProduto, valorProduto } = req.body;
 

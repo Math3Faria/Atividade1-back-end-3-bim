@@ -7,7 +7,7 @@ const routes = Router();
 routes.post('/produtos', uploadImage, produtoController.criar);
 routes.get('/produtos', produtoController.listarTodos);
 routes.get('/produtos/:id', produtoController.listarUm);
-routes.patch('/produtos/editar/:id', produtoController.editar);
-routes.delete('/produtos/excluir/:id', produtoController.excluir);
+routes.put('/produtos/:id', uploadImage, produtoController.editar);
+routes.delete('/produtos/:id', produtoController.excluir);
 
 export default routes;
